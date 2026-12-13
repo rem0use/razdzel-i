@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="be"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14182e"><title>Раздзел I ♡</title><link rel="stylesheet" href="style.css"><style>
-/* v1.2.1: iOS touch and viewport layout. */
+<html lang="be"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14182e"><title>Раздзел I ♡</title><link rel="stylesheet" href="style.css"><style>
+/* v1.2.2: iOS touch and viewport layout. */
 html,body,#app,#app *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{overflow:hidden;overscroll-behavior:none;touch-action:none}
 body.touch{height:var(--visible-h,100dvh);min-height:0;width:100%;padding:0;}
@@ -34,11 +34,19 @@ body.touch #controls button{touch-action:none;-webkit-touch-callout:none;user-se
  body.touch #controls button{width:100%;max-width:70px;height:clamp(33px,calc((var(--visible-h,100dvh) - 20px)/3),58px);font-size:clamp(17px,4vh,25px);}
  body.touch #controls button small{font-size:10px;margin-top:2px;}
 }
+/* Prevent native double-tap and multi-touch gestures on game controls. */
+#app,#stage,#game,#controls,#controls>div,#controls button,#controls button *{touch-action:none!important;}
+#app button,#dialogue,#panel{touch-action:manipulation;}
 </style></head>
 <body><main id="app"><div id="stage"><canvas id="game" width="640" height="360" aria-label="Раздзел I"></canvas><div id="hud" hidden><span id="chapter"></span><div class="hud-buttons"><button id="sound" aria-label="Гук">♫</button><button id="pause" aria-label="Паўза">Ⅱ</button></div></div><div id="hint" hidden></div><div id="bossHud" hidden><div>КЕЛЕ · ПАЖЫРАЛЬНІК ЧАРАЎ</div><div id="bossBar"><i></i><i></i><i></i></div></div><div id="dialogue" hidden><div id="speaker"></div><div id="speech"></div><button id="next" aria-label="Далей">Далей ▸</button></div><div id="modal" hidden><div id="panel"></div></div><div id="ending" hidden><div>Іх прыгоды яшчэ працягнуцца...</div><small>А пакуль няхай яны крыху адпачнуць.</small><span>13.12.2026 ♡</span></div><div id="rotateTip" hidden><div class="rotate-card"><span class="rotate-icon">↻</span><strong>Павярні тэлефон ♡</strong><p>Гарызантальна будзе зручней гуляць.</p><button id="rotateClose">Зразумела</button></div></div><div id="fade"></div><div id="loading">Зачараваны лес абуджаецца…</div></div><div id="controls" hidden><div class="move"><button data-key="left" aria-label="Налева">◀</button><button data-key="right" aria-label="Направа">▶</button></div><div class="actions"><button data-key="jump" aria-label="Скачок">↑<small>Скок</small></button><button data-key="attack" aria-label="Меч">⚔<small>Меч</small></button><button data-key="interact" aria-label="Дзеянне">✦<small>Дзея</small></button></div></div><div id="keyboard" hidden>← → / A D — рух · ↑ / SPACE — скок · J / X — меч · E / ENTER — дзея</div></main><script src="assets/manifest.js"></script><script src="game.js"></script><script>
 (function(){
  const root=document.documentElement;
- function fit(){root.style.setProperty('--visible-h', Math.floor(window.visualViewport?.height || window.innerHeight)+'px');}
+ function fit(){const vv=window.visualViewport;const h=vv&&Math.abs(vv.scale-1)<.02?vv.height:window.innerHeight;root.style.setProperty('--visible-h',Math.floor(h)+'px');}
+ const controls=document.getElementById('controls');
+ // Gameplay uses Pointer Events, not synthesized mouse clicks. Suppress native touch gestures only here.
+ for(const type of ['touchstart','touchmove','touchend']) controls.addEventListener(type,e=>{if(e.cancelable)e.preventDefault();},{passive:false,capture:true});
+ for(const type of ['gesturestart','gesturechange','gestureend']) document.addEventListener(type,e=>{if(document.body.classList.contains('touch')&&e.cancelable)e.preventDefault();},{passive:false});
+ controls.addEventListener('dblclick',e=>e.preventDefault(),{capture:true});
  fit();window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);
  document.addEventListener('selectstart',e=>e.preventDefault());
  document.addEventListener('contextmenu',e=>e.preventDefault());
