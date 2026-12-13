@@ -1,3 +1,50 @@
 <!DOCTYPE html>
-<html lang="be"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14182e"><title>Раздзел I ♡</title><link rel="stylesheet" href="style.css"></head>
-<body><main id="app"><div id="stage"><canvas id="game" width="640" height="360" aria-label="Раздзел I"></canvas><div id="hud" hidden><span id="chapter"></span><div class="hud-buttons"><button id="sound" aria-label="Гук">♫</button><button id="pause" aria-label="Паўза">Ⅱ</button></div></div><div id="hint" hidden></div><div id="bossHud" hidden><div>КЕЛЕ · ПАЖЫРАЛЬНІК ЧАРАЎ</div><div id="bossBar"><i></i><i></i><i></i></div></div><div id="dialogue" hidden><div id="speaker"></div><div id="speech"></div><button id="next" aria-label="Далей">Далей ▸</button></div><div id="modal" hidden><div id="panel"></div></div><div id="ending" hidden><div>Іх прыгоды яшчэ працягнуцца...</div><small>А пакуль няхай яны крыху адпачнуць.</small><span>13.12.2026 ♡</span></div><div id="rotateTip" hidden><div class="rotate-card"><span class="rotate-icon">↻</span><strong>Павярні тэлефон ♡</strong><p>Гарызантальна будзе зручней гуляць.</p><button id="rotateClose">Зразумела</button></div></div><div id="fade"></div><div id="loading">Зачараваны лес абуджаецца…</div></div><div id="controls" hidden><div class="move"><button data-key="left" aria-label="Налева">◀</button><button data-key="right" aria-label="Направа">▶</button></div><div class="actions"><button data-key="jump" aria-label="Скачок">↑<small>Скок</small></button><button data-key="attack" aria-label="Меч">⚔<small>Меч</small></button><button data-key="interact" aria-label="Дзеянне">✦<small>Дзея</small></button></div></div><div id="keyboard" hidden>← → / A D — рух · ↑ / SPACE — скок · J / X — меч · E / ENTER — дзея</div></main><script src="assets/manifest.js"></script><script src="game.js"></script></body></html>
+<html lang="be"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14182e"><title>Раздзел I ♡</title><link rel="stylesheet" href="style.css"><style>
+/* v1.2.1: iOS touch and viewport layout. */
+html,body,#app,#app *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow:hidden;overscroll-behavior:none;touch-action:none}
+body.touch{height:var(--visible-h,100dvh);min-height:0;width:100%;padding:0;}
+#stage{container-type:inline-size;flex:none}
+body.touch #app{--side:clamp(58px,12vw,106px);width:min(100%,1200px);max-width:100%;}
+body.touch #hud{font-size:clamp(9px,2.5cqw,18px)}
+body.touch .hud-buttons button{width:clamp(27px,6cqw,42px);height:clamp(25px,5.5cqw,38px);font-size:clamp(14px,3.5cqw,23px)}
+body.touch #hint{font-size:clamp(9px,2.5cqw,17px);max-width:85%;width:max-content;bottom:7%}
+body.touch #dialogue{min-height:0;padding:1.6% 2.5% 1.5%;border-width:1px;bottom:4%;display:flow-root}
+body.touch #speaker,body.touch #dialogue.rescue #speaker{font-size:clamp(9px,2.65cqw,18px);margin-bottom:.2em}
+body.touch #speech,body.touch #dialogue.rescue #speech{font-size:clamp(10px,2.8cqw,19px);line-height:1.23;padding:0 0 .25em;overflow-wrap:break-word}
+body.touch #next{font-size:clamp(9px,2.35cqw,16px);padding:.2em .4em}
+body.touch #panel.paper{width:78%;height:91%;padding:4% 10% 4%;gap:0;justify-content:center}
+body.touch #panel.paper p{font-size:clamp(8px,2.55cqw,17px);line-height:1.22;margin:0 0 .48em;flex-shrink:0;width:100%}
+body.touch #panel.paper p:last-of-type{text-align:right}
+body.touch #panel.paper button{font-size:clamp(9px,2.4cqw,16px);padding:.25em .9em;margin:.1em 0;flex-shrink:0}
+body.touch #panel h1{font-size:clamp(18px,7cqw,54px)}
+body.touch #panel:not(.paper) p{font-size:clamp(10px,3cqw,20px)}
+body.touch #panel:not(.paper) button{font-size:clamp(10px,3cqw,20px)}
+body.touch #bossHud{font-size:clamp(7px,1.9cqw,13px)}
+body.touch #ending div{font-size:clamp(13px,5cqw,34px)}
+body.touch #ending small{font-size:clamp(9px,2.8cqw,18px)}
+body.touch #ending span{font-size:clamp(8px,2.2cqw,15px)}
+body.touch #controls button{touch-action:none;-webkit-touch-callout:none;user-select:none; -webkit-user-select:none;}
+@media(orientation:landscape){
+ body.touch #app{width:100%;max-width:none;height:var(--visible-h,100dvh);display:flex;align-items:center;justify-content:center;}
+ body.touch #stage{width:min(calc(100% - 2 * var(--side) - 12px),calc(var(--visible-h,100dvh) * 16 / 9));max-height:100%;}
+ body.touch #app:has(#controls[hidden]) #stage{width:min(100%,calc(var(--visible-h,100dvh) * 16 / 9));}
+ body.touch #controls{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 max(4px,env(safe-area-inset-right)) 0 max(4px,env(safe-area-inset-left));background:transparent;pointer-events:none;gap:0;}
+ body.touch #controls>div{pointer-events:auto;width:calc(var(--side) - 8px);display:flex;flex-direction:column;align-items:center;gap:5px;}
+ body.touch #controls button{width:100%;max-width:70px;height:clamp(33px,calc((var(--visible-h,100dvh) - 20px)/3),58px);font-size:clamp(17px,4vh,25px);}
+ body.touch #controls button small{font-size:10px;margin-top:2px;}
+}
+</style></head>
+<body><main id="app"><div id="stage"><canvas id="game" width="640" height="360" aria-label="Раздзел I"></canvas><div id="hud" hidden><span id="chapter"></span><div class="hud-buttons"><button id="sound" aria-label="Гук">♫</button><button id="pause" aria-label="Паўза">Ⅱ</button></div></div><div id="hint" hidden></div><div id="bossHud" hidden><div>КЕЛЕ · ПАЖЫРАЛЬНІК ЧАРАЎ</div><div id="bossBar"><i></i><i></i><i></i></div></div><div id="dialogue" hidden><div id="speaker"></div><div id="speech"></div><button id="next" aria-label="Далей">Далей ▸</button></div><div id="modal" hidden><div id="panel"></div></div><div id="ending" hidden><div>Іх прыгоды яшчэ працягнуцца...</div><small>А пакуль няхай яны крыху адпачнуць.</small><span>13.12.2026 ♡</span></div><div id="rotateTip" hidden><div class="rotate-card"><span class="rotate-icon">↻</span><strong>Павярні тэлефон ♡</strong><p>Гарызантальна будзе зручней гуляць.</p><button id="rotateClose">Зразумела</button></div></div><div id="fade"></div><div id="loading">Зачараваны лес абуджаецца…</div></div><div id="controls" hidden><div class="move"><button data-key="left" aria-label="Налева">◀</button><button data-key="right" aria-label="Направа">▶</button></div><div class="actions"><button data-key="jump" aria-label="Скачок">↑<small>Скок</small></button><button data-key="attack" aria-label="Меч">⚔<small>Меч</small></button><button data-key="interact" aria-label="Дзеянне">✦<small>Дзея</small></button></div></div><div id="keyboard" hidden>← → / A D — рух · ↑ / SPACE — скок · J / X — меч · E / ENTER — дзея</div></main><script src="assets/manifest.js"></script><script src="game.js"></script><script>
+(function(){
+ const root=document.documentElement;
+ function fit(){root.style.setProperty('--visible-h', Math.floor(window.visualViewport?.height || window.innerHeight)+'px');}
+ fit();window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);
+ document.addEventListener('selectstart',e=>e.preventDefault());
+ document.addEventListener('contextmenu',e=>e.preventDefault());
+ document.addEventListener('dragstart',e=>e.preventDefault());
+ const observer=new MutationObserver(()=>{if(document.body.classList.contains('touch'))document.querySelectorAll('#controls button').forEach(b=>{if(b.dataset.key==='left')b.textContent='◀︎';if(b.dataset.key==='right')b.textContent='▶︎';});});
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.querySelectorAll('#controls button').forEach(b=>{if(b.dataset.key==='left')b.textContent='◀︎';if(b.dataset.key==='right')b.textContent='▶︎';});
+})();
+</script></body></html>
